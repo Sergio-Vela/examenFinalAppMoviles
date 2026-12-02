@@ -1,0 +1,66 @@
+<ion-content>
+  <main class="page-container">
+    <p class="eyebrow">CUENTA</p>
+    <h1>Mi perfil</h1>
+    <p class="subtitle">Mantén actualizados tus datos de contacto y asignación.</p>
+
+    @if (loading) {
+    <div class="loading-state"><ion-spinner name="crescent"></ion-spinner><span>Cargando perfil...</span></div>
+    } @else if (profile) {
+    <section class="form-card">
+      <div class="account-meta">
+        <div class="avatar">{{ profile.nombre_completo.charAt(0).toUpperCase() }}</div>
+        <div>
+          <strong>{{ profile.nombre_completo }}</strong>
+          <span>{{ profile.email }}</span>
+        </div>
+        <span class="active-pill">{{ profile.activo ? 'Activo' : 'Inactivo' }}</span>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <ion-item class="form-item">
+          <ion-label position="stacked">Nombre completo</ion-label>
+          <ion-input formControlName="nombre_completo" autocomplete="name"></ion-input>
+        </ion-item>
+        @if (form.controls.nombre_completo.touched && form.controls.nombre_completo.invalid) {
+        <ion-note color="danger">Ingresa tu nombre completo (máximo 150 caracteres).</ion-note>
+        }
+
+        <ion-item class="form-item">
+          <ion-label position="stacked">Teléfono</ion-label>
+          <ion-input formControlName="telefono" type="tel" autocomplete="tel"></ion-input>
+        </ion-item>
+        @if (form.controls.telefono.touched && form.controls.telefono.invalid) {
+        <ion-note color="danger">El teléfono es obligatorio (máximo 30 caracteres).</ion-note>
+        }
+
+        <ion-item class="form-item">
+          <ion-label position="stacked">Cargo</ion-label>
+          <ion-input formControlName="cargo"></ion-input>
+        </ion-item>
+        @if (form.controls.cargo.touched && form.controls.cargo.invalid) {
+        <ion-note color="danger">El cargo es obligatorio (máximo 100 caracteres).</ion-note>
+        }
+
+        <ion-item class="form-item">
+          <ion-label position="stacked">Zona asignada</ion-label>
+          <ion-input formControlName="zona_asignada"></ion-input>
+        </ion-item>
+        @if (form.controls.zona_asignada.touched && form.controls.zona_asignada.invalid) {
+        <ion-note color="danger">La zona asignada es obligatoria (máximo 120 caracteres).</ion-note>
+        } @if (errorMessage) {
+        <div class="error-box" role="alert">{{ errorMessage }}</div>
+        }
+
+        <ion-button expand="block" type="submit" [disabled]="saving" class="save-button">
+          @if (saving) {
+          <ion-spinner name="crescent"></ion-spinner>
+          } @else { Guardar cambios }
+        </ion-button>
+      </form>
+    </section>
+    } @else {
+    <div class="error-box" role="alert">{{ errorMessage }}</div>
+    }
+  </main>
+</ion-content>

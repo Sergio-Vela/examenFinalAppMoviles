@@ -1,0 +1,73 @@
+<ion-content>
+  <main class="page-container">
+    <ion-button class="back-button" fill="clear" routerLink="/app/inspections">← Volver al historial</ion-button>
+
+    @if (loading) {
+    <div class="loading-state"><ion-spinner name="crescent"></ion-spinner><span>Cargando detalle...</span></div>
+    } @else if (errorMessage) {
+    <div class="error-box" role="alert">{{ errorMessage }}</div>
+    } @else if (inspection) {
+    <div class="detail-heading">
+      <div>
+        <p class="eyebrow">{{ inspection.codigo }}</p>
+        <h1>{{ inspection.nombre_sitio }}</h1>
+        <p class="subtitle">{{ inspection.tipo_inspeccion?.nombre }} · {{ inspection.fecha_inspeccion }}</p>
+      </div>
+      <span
+        class="status-pill"
+        [class.compliant]="inspection.estado === 'Conforme'"
+        [class.noncompliant]="inspection.estado === 'No conforme'"
+        >{{ inspection.estado }}</span
+      >
+    </div>
+
+    <section class="detail-card">
+      <h2>Datos de la inspección</h2>
+      <dl class="detail-grid">
+        <div>
+          <dt>Código</dt>
+          <dd>{{ inspection.codigo }}</dd>
+        </div>
+        <div>
+          <dt>Estado</dt>
+          <dd>{{ inspection.estado }}</dd>
+        </div>
+        <div>
+          <dt>Severidad</dt>
+          <dd>{{ inspection.severidad || 'No aplica' }}</dd>
+        </div>
+        <div>
+          <dt>Requiere seguimiento</dt>
+          <dd>{{ inspection.requiere_seguimiento ? 'Sí' : 'No' }}</dd>
+        </div>
+        @if (inspection.fecha_seguimiento) {
+        <div>
+          <dt>Fecha de seguimiento</dt>
+          <dd>{{ inspection.fecha_seguimiento }}</dd>
+        </div>
+        }
+        <div class="observations">
+          <dt>Observaciones</dt>
+          <dd>{{ inspection.observaciones || 'Sin observaciones.' }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="detail-card">
+      <div class="section-title">
+        <div>
+          <h2>Evidencia fotográfica</h2>
+          <p>{{ inspection.fotografias.length }} fotografía(s)</p>
+        </div>
+      </div>
+      <app-photo-gallery [photos]="inspection.fotografias"></app-photo-gallery>
+    </section>
+
+    <ion-button expand="block" fill="outline" color="danger" [disabled]="deleting" (click)="confirmDelete()">
+      @if (deleting) {
+      <ion-spinner name="crescent"></ion-spinner>
+      } @else { Eliminar inspección }
+    </ion-button>
+    }
+  </main>
+</ion-content>

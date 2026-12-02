@@ -1,0 +1,122 @@
+.page-container {
+  width: min(100% - 2rem, 50rem);
+  margin: 0 auto;
+  padding: 0.8rem 0 2.5rem;
+}
+
+.back-button {
+  margin-left: -0.7rem;
+  --color: var(--ion-color-primary);
+}
+
+.detail-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin: 0.7rem 0 1.2rem;
+
+  h1 {
+    margin: 0;
+    color: #142a40;
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
+    letter-spacing: -0.05em;
+  }
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--ion-color-primary);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.subtitle {
+  margin: 0.4rem 0 0;
+  color: var(--ion-color-medium);
+}
+
+.status-pill {
+  flex: 0 0 auto;
+  padding: 0.38rem 0.6rem;
+  border-radius: 99px;
+  background: #fff2df;
+  color: #8a5311;
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  &.compliant {
+    background: #e8f6ee;
+    color: #207448;
+  }
+
+  &.noncompliant {
+    background: #fff0ef;
+    color: #a82b28;
+  }
+}
+
+.detail-card {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid #e6ebf0;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: 0 0.4rem 1.2rem rgb(22 48 73 / 4%);
+
+  h2 {
+    margin: 0 0 0.85rem;
+    color: #172f46;
+    font-size: 1.05rem;
+  }
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.85rem;
+  margin: 0;
+
+  div {
+    min-width: 0;
+  }
+
+  dt {
+    margin-bottom: 0.2rem;
+    color: var(--ion-color-medium);
+    font-size: 0.78rem;
+  }
+
+  dd {
+    margin: 0;
+    color: #1d344a;
+    overflow-wrap: anywhere;
+  }
+
+  .observations {
+    grid-column: 1 / -1;
+  }
+}
+
+.section-title p {
+  margin: -0.5rem 0 0.9rem;
+  color: var(--ion-color-medium);
+  font-size: 0.82rem;
+}
+
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 13rem;
+  color: var(--ion-color-medium);
+}
+
+.error-box {
+  padding: 0.85rem;
+  border-radius: 0.7rem;
+  background: #fff0ef;
+  color: #a82b28;
+}

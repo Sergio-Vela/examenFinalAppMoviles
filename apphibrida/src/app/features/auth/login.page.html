@@ -1,0 +1,55 @@
+<ion-content class="login-content">
+  <div class="login-wrap">
+    <div class="brand-lockup">
+      <div class="brand-mark">I</div>
+      <p class="eyebrow">INS-3330 · INSPECCIONES COMERCIALES</p>
+      <h1>InspectaApp</h1>
+      <p>Registra, consulta y da seguimiento a tus inspecciones.</p>
+    </div>
+
+    <ion-card class="login-card">
+      <ion-card-content>
+        <h2>Iniciar sesión</h2>
+        <p class="muted">Ingresa con la cuenta asignada por tu administrador.</p>
+
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <ion-item class="form-item">
+            <ion-label position="stacked">Correo electrónico</ion-label>
+            <ion-input
+              formControlName="email"
+              type="email"
+              inputmode="email"
+              autocomplete="username"
+              placeholder="nombre@ejemplo.com"
+            ></ion-input>
+          </ion-item>
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+          <ion-note color="danger">Ingresa un correo electrónico válido.</ion-note>
+          }
+
+          <ion-item class="form-item">
+            <ion-label position="stacked">Contraseña</ion-label>
+            <ion-input
+              formControlName="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Tu contraseña"
+            ></ion-input>
+          </ion-item>
+          @if (form.controls.password.touched && form.controls.password.invalid) {
+          <ion-note color="danger">La contraseña es obligatoria.</ion-note>
+          } @if (errorMessage) {
+          <div class="error-box" role="alert">{{ errorMessage }}</div>
+          }
+
+          <ion-button expand="block" type="submit" [disabled]="loading" class="submit-button">
+            @if (loading) {
+            <ion-spinner name="crescent"></ion-spinner>
+            } @else { Continuar }
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+    <footer>Identificación del proyecto <strong>3330</strong></footer>
+  </div>
+</ion-content>

@@ -1,0 +1,192 @@
+<ion-content>
+  <main class="page-container">
+    <p class="eyebrow">NUEVO REGISTRO · INS-3330</p>
+    <h1>Nueva inspección</h1>
+    <p class="subtitle">Completa los datos de la visita y adjunta evidencia fotográfica.</p>
+
+    @if (loadingTypes) {
+    <div class="loading-state">
+      <ion-spinner name="crescent"></ion-spinner><span>Cargando tipos de inspección...</span>
+    </div>
+    } @else if (typeError) {
+    <div class="error-box" role="alert">{{ typeError }}</div>
+    } @else if (types.length === 0) {
+    <div class="error-box" role="alert">No hay tipos de inspección disponibles.</div>
+    } @else {
+    <form class="inspection-form" [formGroup]="form" (ngSubmit)="submit()">
+      <section class="form-section">
+        <div class="section-heading">
+          <span class="step-number">01</span>
+          <div>
+            <h2>Datos del establecimiento</h2>
+            <p>Información general de la visita.</p>
+          </div>
+        </div>
+
+        <ion-item class="form-item">
+          <ion-label position="stacked">Nombre del establecimiento</ion-label>
+          <ion-input formControlName="nombre_sitio" maxlength="60" placeholder="Ej. Mercado Central"></ion-input>
+        </ion-item>
+        @if (form.controls.nombre_sitio.touched && form.controls.nombre_sitio.invalid) {
+        <ion-note color="danger">El nombre debe tener entre 5 y 60 caracteres.</ion-note>
+        }
+
+        <ion-item class="form-item">
+          <ion-label position="stacked">Tipo de inspección</ion-label>
+          <ion-select
+            formControlName="tipo_inspeccion_id"
+            interface="action-sheet"
+            placeholder="Selecciona una categoría"
+          >
+            @for (type of types; track type.id) {
+            <ion-select-option [value]="type.id">{{ type.nombre }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+        @if (form.controls.tipo_inspeccion_id.touched && form.controls.tipo_inspeccion_id.invalid) {
+        <ion-note color="danger">Selecciona un tipo de inspección.</ion-note>
+        }
+
+        <ion-item class="form-item">
+          <ion-label position="stacked">Fecha de inspección</ion-label>
+          <ion-input formControlName="fecha_inspeccion" type="date" [max]="today"></ion-input>
+        </ion-item>
+        @if (form.controls.fecha_inspeccion.touched && form.controls.fecha_inspeccion.invalid) {
+        <ion-note color="danger">
+          @if (form.controls.fecha_inspeccion.hasError('futureDate')) { La fecha no puede ser futura según el calendario
+          de Guatemala. } @else { Ingresa una fecha válida. }
+        </ion-note>
+        }
+      </section>
+
+      <section class="form-section">
+        <div class="section-heading">
+          <span class="step-number">02</span>
+          <div>
+            <h2>Resultado</h2>
+            <p>Indica las condiciones encontradas.</p>
+          </div>
+        </div>
+
+        <ion-item class="form-item">
+          <ion-label position="stacked">Estado</ion-label>
+          <ion-select formControlName="estado" interface="action-sheet">
+            @for (status of statuses; track status) {
+            <ion-select-option [value]="status">{{ status }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+
+        @if (form.controls.estado.value === 'No conforme') {
+        <ion-item class="form-item">
+          <ion-label position="stacked">Severidad</ion-label>
+          <ion-select formControlName="severidad" interface="action-sheet" placeholder="Selecciona severidad">
+            @for (severity of severities; track severity) {
+            <ion-select-option [value]="severity">{{ severity }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+        @if (form.controls.severidad.touched && form.controls.severidad.invalid) {
+        <ion-note color="danger">Selecciona una severidad.</ion-note>
+        }
+
+        <ion-item class="form-item textarea-item">
+          <ion-label position="stacked">Observaciones</ion-label>
+          <ion-textarea
+            formControlName="observaciones"
+            rows="4"
+            placeholder="Describe los hallazgos con al menos 20 caracteres"
+          ></ion-textarea>
+        </ion-item>
+        @if (form.controls.observaciones.touched && form.controls.observaciones.invalid) {
+        <ion-note color="danger">Las observaciones deben tener al menos 20 caracteres.</ion-note>
+        } }
+      </section>
+
+      <section class="form-section">
+        <div class="section-heading">
+          <span class="step-number">03</span>
+          <div>
+            <h2>Seguimiento</h2>
+            <p>Programa una revisión si es necesario.</p>
+          </div>
+        </div>
+        <ion-item class="form-item toggle-item">
+          <ion-label>¿Requiere seguimiento?</ion-label>
+          <ion-select formControlName="requiere_seguimiento" interface="popover">
+            <ion-select-option [value]="false">No</ion-select-option>
+            <ion-select-option [value]="true">Sí</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        @if (form.controls.requiere_seguimiento.value) {
+        <ion-item class="form-item">
+          <ion-label position="stacked">Fecha de seguimiento</ion-label>
+          <ion-input formControlName="fecha_seguimiento" type="date"></ion-input>
+        </ion-item>
+        @if (form.controls.fecha_seguimiento.touched && form.controls.fecha_seguimiento.invalid) {
+        <ion-note color="danger">La fecha debe ser válida y posterior a la inspección.</ion-note>
+        } }
+      </section>
+
+      <section class="form-section">
+        <div class="section-heading">
+          <span class="step-number">04</span>
+          <div>
+            <h2>Fotografías</h2>
+            <p>Adjunta de una a tres imágenes como evidencia.</p>
+          </div>
+        </div>
+        <div class="photo-actions">
+          <ion-button
+            fill="outline"
+            type="button"
+            [disabled]="pickingPhoto || photos.length >= 3"
+            (click)="chooseFromGallery()"
+          >
+            Elegir de galería
+          </ion-button>
+          <ion-button
+            fill="outline"
+            type="button"
+            [disabled]="pickingPhoto || photos.length >= 3"
+            (click)="takePhoto()"
+          >
+            Tomar fotografía
+          </ion-button>
+        </div>
+        @if (pickingPhoto) {
+        <div class="photo-loading">
+          <ion-spinner name="crescent"></ion-spinner><span>Preparando fotografía...</span>
+        </div>
+        }
+        <div class="selected-photos">
+          @for (photo of photos; track photo.previewUrl; let index = $index) {
+          <div class="selected-photo">
+            <img [src]="photo.previewUrl" [alt]="'Vista previa de fotografía ' + (index + 1)" />
+            <button type="button" (click)="removePhoto(index)" [attr.aria-label]="'Quitar fotografía ' + (index + 1)">
+              ×
+            </button>
+            <span>{{ photo.file.name }}</span>
+          </div>
+          }
+        </div>
+        <p class="photo-hint">JPEG, PNG o WebP · Máximo 5 MiB cada una.</p>
+        @if (form.controls.severidad.value === 'Crítica' && photos.length < 2) {
+        <ion-note color="warning">Para severidad crítica se requieren al menos dos fotografías.</ion-note>
+        }
+      </section>
+
+      @if (errorMessage) {
+      <div class="error-box" role="alert">{{ errorMessage }}</div>
+      }
+
+      <ion-button expand="block" type="submit" [disabled]="submitting || pickingPhoto" class="submit-button">
+        @if (submitting) {
+        <ion-spinner name="crescent"></ion-spinner>
+        } @else { Guardar inspección }
+      </ion-button>
+    </form>
+    }
+  </main>
+</ion-content>

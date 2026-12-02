@@ -1,0 +1,46 @@
+<ion-menu contentId="app-content" menuId="main-menu">
+  <ion-header>
+    <ion-toolbar color="primary">
+      <ion-title>InspectaApp</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-content>
+    <ion-list lines="none">
+      <ion-menu-toggle auto-hide="true">
+        <ion-item routerLink="/app/home" routerLinkActive="selected">
+          <ion-label>Inicio</ion-label>
+        </ion-item>
+        <ion-item routerLink="/app/inspections/new" routerLinkActive="selected">
+          <ion-label>Nueva inspección</ion-label>
+        </ion-item>
+        <ion-item routerLink="/app/inspections" routerLinkActive="selected">
+          <ion-label>Historial</ion-label>
+        </ion-item>
+        <ion-item routerLink="/app/types" routerLinkActive="selected">
+          <ion-label>Tipos de inspección</ion-label>
+        </ion-item>
+        <ion-item routerLink="/app/profile" routerLinkActive="selected">
+          <ion-label>Mi perfil</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+    </ion-list>
+    <div class="menu-footer">
+      <span>Identificación del proyecto</span>
+      <strong>INS-{{ projectSuffix }}</strong>
+      <ion-button expand="block" fill="outline" (click)="signOut()">Cerrar sesión</ion-button>
+    </div>
+  </ion-content>
+</ion-menu>
+
+<div class="ion-page" id="app-content">
+  <ion-header>
+    <ion-toolbar color="primary">
+      <ion-menu-button menu="main-menu" slot="start" aria-label="Abrir menú"></ion-menu-button>
+      <ion-title
+        >InspectaApp <span class="project-mark">· {{ projectSuffix }}</span></ion-title
+      >
+      <ion-button slot="end" fill="clear" color="light" (click)="signOut()">Salir</ion-button>
+    </ion-toolbar>
+  </ion-header>
+  <ion-router-outlet></ion-router-outlet>
+</div>

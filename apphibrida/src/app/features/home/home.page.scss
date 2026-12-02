@@ -1,0 +1,148 @@
+.page-container {
+  width: min(100% - 2rem, 58rem);
+  margin: 0 auto;
+  padding: 1.5rem 0 2.5rem;
+}
+
+.welcome-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--ion-color-primary);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+h1 {
+  margin: 0;
+  color: #142a40;
+  font-size: clamp(1.75rem, 7vw, 2.45rem);
+  letter-spacing: -0.05em;
+}
+
+.subtitle {
+  margin: 0.45rem 0 0;
+  color: var(--ion-color-medium);
+}
+
+.project-badge {
+  display: grid;
+  flex: 0 0 3.2rem;
+  width: 3.2rem;
+  height: 3.2rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #e5edf6;
+  color: var(--ion-color-primary);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.summary-card {
+  margin: 1.25rem 0 2rem;
+  border-radius: 1rem;
+  background: linear-gradient(110deg, #153b61, #23608f);
+  color: #fff;
+
+  ion-card-content {
+    display: grid;
+    gap: 0.3rem;
+    padding: 1.2rem 1.35rem;
+  }
+
+  strong {
+    font-size: 2.4rem;
+    line-height: 1.1;
+  }
+}
+
+.summary-label {
+  color: rgb(255 255 255 / 82%);
+  font-size: 0.9rem;
+}
+
+.summary-note {
+  color: rgb(255 255 255 / 67%);
+  font-size: 0.8rem;
+}
+
+.section-heading {
+  margin-bottom: 0.7rem;
+
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.4rem;
+}
+
+.action-card {
+  margin: 0;
+  border: 1px solid #e6ebf0;
+  border-radius: 0.95rem;
+  box-shadow: 0 0.45rem 1.5rem rgb(22 48 73 / 5%);
+
+  ion-card-content {
+    padding: 1.05rem;
+  }
+
+  h3 {
+    margin: 0.7rem 0 0.35rem;
+    font-size: 1.05rem;
+  }
+
+  p {
+    min-height: 2.5rem;
+    margin: 0 0 0.8rem;
+    color: var(--ion-color-medium);
+    font-size: 0.88rem;
+  }
+
+  ion-button {
+    margin: 0;
+  }
+}
+
+.action-icon {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: #e7f0f8;
+  color: #fff;
+  font-size: 1.35rem;
+}
+
+.action-icon.secondary {
+  background: #edf2f7;
+  color: var(--ion-color-primary);
+}
+
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 13rem;
+  color: var(--ion-color-medium);
+}
+
+.error-box {
+  padding: 0.9rem;
+  border-radius: 0.7rem;
+  background: #fff0ef;
+  color: #a82b28;
+}

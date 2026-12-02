@@ -1,0 +1,80 @@
+<ion-content>
+  <main class="page-container">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">REGISTROS</p>
+        <h1>Historial</h1>
+        <p class="subtitle">Consulta tus inspecciones y su evidencia.</p>
+      </div>
+      <ion-button routerLink="/app/inspections/new">Nueva inspección</ion-button>
+    </div>
+
+    <div class="filter-row">
+      <ion-label>Filtrar por estado</ion-label>
+      <ion-select
+        aria-label="Filtrar inspecciones por estado"
+        interface="popover"
+        [value]="filter"
+        (ionChange)="filterChanged($event.detail.value)"
+      >
+        <ion-select-option value="">Todos</ion-select-option>
+        <ion-select-option value="Conforme">Conforme</ion-select-option>
+        <ion-select-option value="No conforme">No conforme</ion-select-option>
+      </ion-select>
+    </div>
+
+    @if (loading) {
+    <div class="loading-state"><ion-spinner name="crescent"></ion-spinner><span>Cargando inspecciones...</span></div>
+    } @else if (errorMessage) {
+    <div class="error-box" role="alert">{{ errorMessage }}</div>
+    } @else if (inspections.length === 0) {
+    <div class="empty-state">
+      <strong>No hay inspecciones para mostrar</strong>
+      <span>Cuando registres una inspección aparecerá en este historial.</span>
+    </div>
+    } @else {
+    <div class="inspection-list">
+      @for (inspection of inspections; track inspection.id) {
+      <ion-card class="inspection-card">
+        <ion-card-content>
+          <div class="card-topline">
+            <span class="code">{{ inspection.codigo }}</span>
+            <span
+              class="status-pill"
+              [class.compliant]="inspection.estado === 'Conforme'"
+              [class.noncompliant]="inspection.estado === 'No conforme'"
+              >{{ inspection.estado }}</span
+            >
+          </div>
+          <h2>{{ inspection.nombre_sitio }}</h2>
+          <p class="type-name">{{ inspection.tipo_inspeccion?.nombre || 'Tipo de inspección' }}</p>
+          <div class="meta-row">
+            <span>{{ inspection.fecha_inspeccion }}</span>
+            @if (inspection.severidad) {
+            <span class="severity">Severidad {{ inspection.severidad }}</span>
+            }
+            <span>{{ inspection.fotografias.length }} foto(s)</span>
+          </div>
+          <div class="card-actions">
+            <ion-button fill="outline" size="small" [routerLink]="['/app/inspections', inspection.id]">
+              Ver detalle
+            </ion-button>
+            <ion-button
+              fill="clear"
+              color="danger"
+              size="small"
+              [disabled]="deletingId === inspection.id"
+              (click)="confirmDelete(inspection)"
+            >
+              @if (deletingId === inspection.id) {
+              <ion-spinner name="crescent"></ion-spinner>
+              } @else { Eliminar }
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+      }
+    </div>
+    }
+  </main>
+</ion-content>

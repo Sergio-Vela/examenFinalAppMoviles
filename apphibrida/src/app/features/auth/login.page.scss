@@ -1,0 +1,106 @@
+.login-content {
+  --background: linear-gradient(155deg, #102d4c 0%, #173f68 43%, #eef3f8 43%, #eef3f8 100%);
+}
+
+.login-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(100% - 2rem, 27rem);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 2rem 0 1.5rem;
+}
+
+.brand-lockup {
+  margin: 0 0 1.35rem;
+  color: #fff;
+
+  h1 {
+    margin: 0.1rem 0 0.4rem;
+    font-size: clamp(2rem, 10vw, 2.8rem);
+    letter-spacing: -0.06em;
+  }
+
+  > p:last-child {
+    max-width: 22rem;
+    margin: 0;
+    color: rgb(255 255 255 / 78%);
+  }
+}
+
+.brand-mark {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1.2rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 32%);
+  border-radius: 0.9rem;
+  background: rgb(255 255 255 / 12%);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #b7cde2;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.login-card {
+  margin: 0;
+  border-radius: 1.15rem;
+  box-shadow: 0 1.3rem 3rem rgb(11 35 58 / 13%);
+
+  h2 {
+    margin: 0;
+    color: var(--ion-color-dark);
+    font-size: 1.45rem;
+  }
+
+  form {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 1.2rem;
+  }
+}
+
+.muted {
+  margin: 0.45rem 0 0;
+  color: var(--ion-color-medium);
+}
+
+.form-item {
+  margin-top: 0.55rem;
+  --background: #f7f9fc;
+  --border-radius: 0.75rem;
+  --inner-border-width: 0;
+}
+
+.error-box {
+  padding: 0.8rem;
+  border-radius: 0.6rem;
+  background: #fff0ef;
+  color: #a82b28;
+  font-size: 0.9rem;
+}
+
+.submit-button {
+  margin-top: 0.75rem;
+  min-height: 3rem;
+  font-weight: 700;
+}
+
+footer {
+  margin-top: 1.2rem;
+  color: #677b8e;
+  text-align: center;
+  font-size: 0.82rem;
+
+  strong {
+    color: var(--ion-color-primary);
+  }
+}

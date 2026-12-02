@@ -1,0 +1,67 @@
+<ion-content>
+  <main class="page-container">
+    <div class="welcome-row">
+      <div>
+        <p class="eyebrow">PANEL DEL INSPECTOR · 3330</p>
+        <h1>Hola{{ profile ? ', ' + profile.nombre_completo.split(' ')[0] : '' }}</h1>
+        <p class="subtitle">¿Qué necesitas hacer hoy?</p>
+      </div>
+      <div class="project-badge">3330</div>
+    </div>
+
+    @if (loading) {
+    <div class="loading-state"><ion-spinner name="crescent"></ion-spinner><span>Cargando resumen...</span></div>
+    } @else if (errorMessage) {
+    <div class="error-box" role="alert">{{ errorMessage }}</div>
+    } @else {
+    <ion-card class="summary-card">
+      <ion-card-content>
+        <span class="summary-label">Inspecciones registradas</span>
+        <strong>{{ inspections.length }}</strong>
+        <span class="summary-note">Registros de tu cuenta</span>
+      </ion-card-content>
+    </ion-card>
+
+    <section class="actions-section" aria-labelledby="actions-title">
+      <div class="section-heading">
+        <p class="eyebrow">ACCESO RÁPIDO</p>
+        <h2 id="actions-title">Tus herramientas</h2>
+      </div>
+      <div class="action-grid">
+        <ion-card class="action-card primary-action">
+          <ion-card-content>
+            <div class="action-icon"><ion-icon name="add-outline"></ion-icon></div>
+            <h3>Nueva inspección</h3>
+            <p>Registra una visita y su evidencia.</p>
+            <ion-button expand="block" routerLink="/app/inspections/new">Crear inspección</ion-button>
+          </ion-card-content>
+        </ion-card>
+        <ion-card class="action-card">
+          <ion-card-content>
+            <div class="action-icon secondary"><ion-icon name="reader-outline"></ion-icon></div>
+            <h3>Historial</h3>
+            <p>Consulta y filtra tus inspecciones.</p>
+            <ion-button expand="block" fill="outline" routerLink="/app/inspections">Ver historial</ion-button>
+          </ion-card-content>
+        </ion-card>
+        <ion-card class="action-card">
+          <ion-card-content>
+            <div class="action-icon secondary"><ion-icon name="list-outline"></ion-icon></div>
+            <h3>Tipos de inspección</h3>
+            <p>Revisa las categorías disponibles.</p>
+            <ion-button expand="block" fill="outline" routerLink="/app/types">Ver catálogo</ion-button>
+          </ion-card-content>
+        </ion-card>
+        <ion-card class="action-card">
+          <ion-card-content>
+            <div class="action-icon secondary"><ion-icon name="person-outline"></ion-icon></div>
+            <h3>Mi perfil</h3>
+            <p>{{ profile?.zona_asignada }} · {{ profile?.cargo }}</p>
+            <ion-button expand="block" fill="outline" routerLink="/app/profile">Editar perfil</ion-button>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </section>
+    }
+  </main>
+</ion-content>

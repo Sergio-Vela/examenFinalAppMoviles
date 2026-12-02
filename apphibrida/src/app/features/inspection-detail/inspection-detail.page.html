@@ -2,10 +2,10 @@
   <main class="page-container">
     <ion-button class="back-button" fill="clear" routerLink="/app/inspections">← Volver al historial</ion-button>
 
-    @if (loading) {
+    @if (loading()) {
     <div class="loading-state"><ion-spinner name="crescent"></ion-spinner><span>Cargando detalle...</span></div>
-    } @else if (errorMessage) {
-    <div class="error-box" role="alert">{{ errorMessage }}</div>
+    } @else if (errorMessage()) {
+    <div class="error-box" role="alert">{{ errorMessage() }}</div>
     } @else if (inspection) {
     <div class="detail-heading">
       <div>
@@ -63,8 +63,8 @@
       <app-photo-gallery [photos]="inspection.fotografias"></app-photo-gallery>
     </section>
 
-    <ion-button expand="block" fill="outline" color="danger" [disabled]="deleting" (click)="confirmDelete()">
-      @if (deleting) {
+    <ion-button expand="block" fill="outline" color="danger" [disabled]="deleting()" (click)="confirmDelete()">
+      @if (deleting()) {
       <ion-spinner name="crescent"></ion-spinner>
       } @else { Eliminar inspección }
     </ion-button>

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { IonCard, IonCardContent, IonContent, IonSpinner } from '@ionic/angular';
 
 import type { InspectionType } from '../../core/models/api.models';
@@ -14,22 +14,22 @@ import { apiErrorMessage } from '../../core/utils/api-error';
 })
 export class TypesPage {
   types: InspectionType[] = [];
-  loading = true;
-  errorMessage = '';
+  loading = signal(true);
+  errorMessage = signal('');
 
   private readonly api = inject(ApiService);
 
   ionViewWillEnter(): void {
-    this.loading = true;
-    this.errorMessage = '';
+    this.loading.set(true);
+    this.errorMessage.set('');
     this.api.getInspectionTypes().subscribe({
       next: (types) => {
         this.types = types;
-        this.loading = false;
+        this.loading.set(false);
       },
       error: (error: unknown) => {
-        this.errorMessage = apiErrorMessage(error, 'No se pudo cargar el catálogo.');
-        this.loading = false;
+        this.errorMessage.set(apiErrorMessage(error, 'No se pudo cargar el catálogo.'));
+        this.loading.set(false);
       },
     });
   }

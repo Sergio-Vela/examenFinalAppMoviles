@@ -4,12 +4,12 @@
     <h1>Nueva inspección</h1>
     <p class="subtitle">Completa los datos de la visita y adjunta evidencia fotográfica.</p>
 
-    @if (loadingTypes) {
+    @if (loadingTypes()) {
     <div class="loading-state">
       <ion-spinner name="crescent"></ion-spinner><span>Cargando tipos de inspección...</span>
     </div>
-    } @else if (typeError) {
-    <div class="error-box" role="alert">{{ typeError }}</div>
+    } @else if (typeError()) {
+    <div class="error-box" role="alert">{{ typeError() }}</div>
     } @else if (types.length === 0) {
     <div class="error-box" role="alert">No hay tipos de inspección disponibles.</div>
     } @else {
@@ -141,7 +141,7 @@
           <ion-button
             fill="outline"
             type="button"
-            [disabled]="pickingPhoto || photos.length >= 3"
+            [disabled]="pickingPhoto() || photos.length >= 3"
             (click)="chooseFromGallery()"
           >
             Elegir de galería
@@ -149,13 +149,13 @@
           <ion-button
             fill="outline"
             type="button"
-            [disabled]="pickingPhoto || photos.length >= 3"
+            [disabled]="pickingPhoto() || photos.length >= 3"
             (click)="takePhoto()"
           >
             Tomar fotografía
           </ion-button>
         </div>
-        @if (pickingPhoto) {
+        @if (pickingPhoto()) {
         <div class="photo-loading">
           <ion-spinner name="crescent"></ion-spinner><span>Preparando fotografía...</span>
         </div>
@@ -177,12 +177,12 @@
         }
       </section>
 
-      @if (errorMessage) {
-      <div class="error-box" role="alert">{{ errorMessage }}</div>
+      @if (errorMessage()) {
+      <div class="error-box" role="alert">{{ errorMessage() }}</div>
       }
 
-      <ion-button expand="block" type="submit" [disabled]="submitting || pickingPhoto" class="submit-button">
-        @if (submitting) {
+      <ion-button expand="block" type="submit" [disabled]="submitting() || pickingPhoto()" class="submit-button">
+        @if (submitting()) {
         <ion-spinner name="crescent"></ion-spinner>
         } @else { Guardar inspección }
       </ion-button>

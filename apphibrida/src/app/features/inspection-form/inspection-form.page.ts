@@ -1,5 +1,5 @@
 import type { OnDestroy } from '@angular/core';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import type { AbstractControl, ValidationErrors } from '@angular/forms';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -70,11 +70,11 @@ export class InspectionFormPage implements OnDestroy {
   });
   types: InspectionType[] = [];
   photos: SelectedPhoto[] = [];
-  loadingTypes = true;
-  submitting = false;
-  pickingPhoto = false;
-  errorMessage = '';
-  typeError = '';
+  loadingTypes = signal(true);
+  submitting = signal(false);
+  pickingPhoto = signal(false);
+  errorMessage = signal('');
+  typeError = signal('');
 
   private readonly api = inject(ApiService);
   private readonly camera = inject(CameraService);
@@ -95,16 +95,16 @@ export class InspectionFormPage implements OnDestroy {
   }
 
   ionViewWillEnter(): void {
-    this.loadingTypes = true;
-    this.typeError = '';
+    this.loadingTypes.set(true);
+    this.typeError.set('');
     this.api.getInspectionTypes().subscribe({
       next: (types) => {
         this.types = types;
-        this.loadingTypes = false;
+        this.loadingTypes.set(false);
       },
       error: (error: unknown) => {
-        this.typeError = apiErrorMessage(error, 'No se pudo cargar el catálogo de inspecciones.');
-        this.loadingTypes = false;
+        this.typeError.set(apiErrorMessage(error, 'No se pudo cargar el catálogo de inspecciones.'));
+        this.loadingTypes.set(false);
       },
     });
   }
@@ -125,36 +125,36 @@ export class InspectionFormPage implements OnDestroy {
   async chooseFromGallery(): Promise<void> {
     const remaining = 3 - this.photos.length;
     if (remaining <= 0) {
-      this.errorMessage = 'Puedes adjuntar un máximo de tres fotografías.';
+      this.errorMessage.set('Puedes adjuntar un máximo de tres fotografías.');
       return;
     }
 
-    this.pickingPhoto = true;
-    this.errorMessage = '';
+    this.pickingPhoto.set(true);
+    this.errorMessage.set('');
     try {
       const files = await this.camera.pickFromGallery(remaining);
       this.addPhotos(files);
     } catch (error) {
-      this.errorMessage = error instanceof Error ? error.message : 'No se pudo abrir la galería.';
+      this.errorMessage.set(error instanceof Error ? error.message : 'No se pudo abrir la galería.');
     } finally {
-      this.pickingPhoto = false;
+      this.pickingPhoto.set(false);
     }
   }
 
   async takePhoto(): Promise<void> {
     if (this.photos.length >= 3) {
-      this.errorMessage = 'Puedes adjuntar un máximo de tres fotografías.';
+      this.errorMessage.set('Puedes adjuntar un máximo de tres fotografías.');
       return;
     }
 
-    this.pickingPhoto = true;
-    this.errorMessage = '';
+    this.pickingPhoto.set(true);
+    this.errorMessage.set('');
     try {
       this.addPhotos([await this.camera.takePhoto()]);
     } catch (error) {
-      this.errorMessage = error instanceof Error ? error.message : 'No se pudo abrir la cámara.';
+      this.errorMessage.set(error instanceof Error ? error.message : 'No se pudo abrir la cámara.');
     } finally {
-      this.pickingPhoto = false;
+      this.pickingPhoto.set(false);
     }
   }
 
@@ -165,20 +165,20 @@ export class InspectionFormPage implements OnDestroy {
   }
 
   submit(): void {
-    this.errorMessage = '';
+    this.errorMessage.set('');
     this.form.markAllAsTouched();
 
     if (this.form.invalid) return;
     if (this.photos.length < 1 || this.photos.length > 3) {
-      this.errorMessage = 'Adjunta entre una y tres fotografías.';
+      this.errorMessage.set('Adjunta entre una y tres fotografías.');
       return;
     }
     if (this.form.controls.severidad.value === 'Crítica' && this.photos.length < 2) {
-      this.errorMessage = 'Para severidad crítica debes adjuntar al menos dos fotografías.';
+      this.errorMessage.set('Para severidad crítica debes adjuntar al menos dos fotografías.');
       return;
     }
-    if (this.loadingTypes || this.typeError) {
-      this.errorMessage = this.typeError || 'Espera a que cargue el catálogo de inspecciones.';
+    if (this.loadingTypes() || this.typeError()) {
+      this.errorMessage.set(this.typeError() || 'Espera a que cargue el catálogo de inspecciones.');
       return;
     }
 
@@ -198,10 +198,10 @@ export class InspectionFormPage implements OnDestroy {
     }
     this.photos.forEach(({ file }) => formData.append('fotografias', file, file.name));
 
-    this.submitting = true;
+    this.submitting.set(true);
     this.api.createInspection(formData).subscribe({
       next: (inspection) => {
-        this.submitting = false;
+        this.submitting.set(false);
         this.clearPhotoPreviews();
         this.form.reset({
           nombre_sitio: '',
@@ -217,8 +217,8 @@ export class InspectionFormPage implements OnDestroy {
         void this.router.navigate(['/app/inspections', inspection.id]);
       },
       error: (error: unknown) => {
-        this.errorMessage = apiErrorMessage(error, 'No se pudo guardar la inspección.');
-        this.submitting = false;
+        this.errorMessage.set(apiErrorMessage(error, 'No se pudo guardar la inspección.'));
+        this.submitting.set(false);
       },
     });
   }
@@ -227,15 +227,15 @@ export class InspectionFormPage implements OnDestroy {
     const accepted = new Set(['image/jpeg', 'image/png', 'image/webp']);
     for (const file of files) {
       if (!accepted.has(file.type.toLowerCase())) {
-        this.errorMessage = 'Solo se aceptan fotografías JPEG, PNG o WebP.';
+        this.errorMessage.set('Solo se aceptan fotografías JPEG, PNG o WebP.');
         continue;
       }
       if (file.size > 5 * 1024 * 1024) {
-        this.errorMessage = 'Cada fotografía debe pesar como máximo 5 MiB.';
+        this.errorMessage.set('Cada fotografía debe pesar como máximo 5 MiB.');
         continue;
       }
       if (this.photos.length >= 3) {
-        this.errorMessage = 'Puedes adjuntar un máximo de tres fotografías.';
+        this.errorMessage.set('Puedes adjuntar un máximo de tres fotografías.');
         break;
       }
       this.photos.push({ file, previewUrl: URL.createObjectURL(file) });

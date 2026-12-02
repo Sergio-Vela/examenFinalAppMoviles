@@ -1,5 +1,5 @@
 <div class="photo-grid">
-  @for (image of images; track image.photo.id) {
+  @for (image of images(); track image.photo.id) {
     @if (image.objectUrl) {
       <button class="photo-thumb" type="button" (click)="open(image.objectUrl)" aria-label="Ampliar fotografía">
         <img [src]="image.objectUrl" alt="Evidencia fotográfica de la inspección" />
@@ -13,14 +13,14 @@
   }
 </div>
 
-<ion-modal [isOpen]="selectedUrl !== null" (didDismiss)="close()">
+<ion-modal [isOpen]="selectedUrl() !== null" (didDismiss)="close()">
   <ng-template>
     <ion-content class="viewer-content">
       <ion-button class="close-button" fill="solid" color="dark" (click)="close()" aria-label="Cerrar fotografía">
         <ion-icon name="close-outline" slot="icon-only"></ion-icon>
       </ion-button>
-      @if (selectedUrl) {
-        <img class="full-image" [src]="selectedUrl" alt="Fotografía de evidencia ampliada" />
+      @if (selectedUrl()) {
+        <img class="full-image" [src]="selectedUrl()" alt="Fotografía de evidencia ampliada" />
       }
     </ion-content>
   </ng-template>

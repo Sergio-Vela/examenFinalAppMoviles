@@ -4,7 +4,7 @@
     <h1>Mi perfil</h1>
     <p class="subtitle">Mantén actualizados tus datos de contacto y asignación.</p>
 
-    @if (loading) {
+    @if (loading()) {
     <div class="loading-state"><ion-spinner name="crescent"></ion-spinner><span>Cargando perfil...</span></div>
     } @else if (profile) {
     <section class="form-card">
@@ -48,19 +48,19 @@
         </ion-item>
         @if (form.controls.zona_asignada.touched && form.controls.zona_asignada.invalid) {
         <ion-note color="danger">La zona asignada es obligatoria (máximo 120 caracteres).</ion-note>
-        } @if (errorMessage) {
-        <div class="error-box" role="alert">{{ errorMessage }}</div>
+        } @if (errorMessage()) {
+        <div class="error-box" role="alert">{{ errorMessage() }}</div>
         }
 
-        <ion-button expand="block" type="submit" [disabled]="saving" class="save-button">
-          @if (saving) {
+        <ion-button expand="block" type="submit" [disabled]="saving()" class="save-button">
+          @if (saving()) {
           <ion-spinner name="crescent"></ion-spinner>
           } @else { Guardar cambios }
         </ion-button>
       </form>
     </section>
     } @else {
-    <div class="error-box" role="alert">{{ errorMessage }}</div>
+    <div class="error-box" role="alert">{{ errorMessage() }}</div>
     }
   </main>
 </ion-content>

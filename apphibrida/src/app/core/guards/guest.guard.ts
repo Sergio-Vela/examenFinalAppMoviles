@@ -5,6 +5,8 @@ import { Router } from '@angular/router';
 import { TokenStoreService } from '../services/token-store.service';
 
 export const guestGuard: CanActivateFn = async () => {
-  const token = await inject(TokenStoreService).read();
-  return token ? inject(Router).createUrlTree(['/app/home']) : true;
+  const tokens = inject(TokenStoreService);
+  const router = inject(Router);
+  const token = await tokens.read();
+  return token ? router.createUrlTree(['/app/home']) : true;
 };

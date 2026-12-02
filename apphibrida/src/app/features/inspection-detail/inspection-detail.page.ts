@@ -1,4 +1,4 @@
-import { Component, inject, ViewChild } from '@angular/core';
+import { Component, inject, signal, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AlertController, IonButton, IonContent, IonSpinner } from '@ionic/angular';
 
@@ -19,9 +19,9 @@ export class InspectionDetailPage {
   @ViewChild(PhotoGalleryComponent) private photoGallery?: PhotoGalleryComponent;
 
   inspection: Inspection | null = null;
-  loading = true;
-  deleting = false;
-  errorMessage = '';
+  loading = signal(true);
+  deleting = signal(false);
+  errorMessage = signal('');
 
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -30,24 +30,24 @@ export class InspectionDetailPage {
   private readonly feedback = inject(FeedbackService);
 
   ionViewWillEnter(): void {
-    this.loading = true;
-    this.errorMessage = '';
+    this.loading.set(true);
+    this.errorMessage.set('');
     this.inspection = null;
     const id = Number(this.route.snapshot.paramMap.get('id'));
     if (!Number.isSafeInteger(id) || id < 1) {
-      this.errorMessage = 'El identificador de la inspección no es válido.';
-      this.loading = false;
+      this.errorMessage.set('El identificador de la inspección no es válido.');
+      this.loading.set(false);
       return;
     }
 
     this.api.getInspection(id).subscribe({
       next: (inspection) => {
         this.inspection = inspection;
-        this.loading = false;
+        this.loading.set(false);
       },
       error: (error: unknown) => {
-        this.errorMessage = apiErrorMessage(error, 'No se pudo cargar el detalle.');
-        this.loading = false;
+        this.errorMessage.set(apiErrorMessage(error, 'No se pudo cargar el detalle.'));
+        this.loading.set(false);
       },
     });
   }
@@ -71,15 +71,15 @@ export class InspectionDetailPage {
 
   private delete(): void {
     if (!this.inspection) return;
-    this.deleting = true;
+    this.deleting.set(true);
     this.api.deleteInspection(this.inspection.id).subscribe({
       next: (response) => {
-        this.deleting = false;
+        this.deleting.set(false);
         void this.feedback.show(response.mensaje);
         void this.router.navigateByUrl('/app/inspections');
       },
       error: (error: unknown) => {
-        this.deleting = false;
+        this.deleting.set(false);
         void this.feedback.show(apiErrorMessage(error, 'No se pudo eliminar la inspección.'), 'danger');
       },
     });

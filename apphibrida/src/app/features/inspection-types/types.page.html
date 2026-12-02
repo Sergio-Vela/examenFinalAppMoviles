@@ -4,10 +4,10 @@
     <h1>Tipos de inspección</h1>
     <p class="subtitle">Categorías activas disponibles para tus registros.</p>
 
-    @if (loading) {
+    @if (loading()) {
     <div class="loading-state"><ion-spinner name="crescent"></ion-spinner><span>Cargando catálogo...</span></div>
-    } @else if (errorMessage) {
-    <div class="error-box" role="alert">{{ errorMessage }}</div>
+    } @else if (errorMessage()) {
+    <div class="error-box" role="alert">{{ errorMessage() }}</div>
     } @else if (types.length === 0) {
     <div class="empty-state">No hay tipos de inspección disponibles.</div>
     } @else {

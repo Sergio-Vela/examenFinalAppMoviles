@@ -5,6 +5,8 @@ import { Router } from '@angular/router';
 import { TokenStoreService } from '../services/token-store.service';
 
 export const authGuard: CanActivateFn = async () => {
-  const token = await inject(TokenStoreService).read();
-  return token ? true : inject(Router).createUrlTree(['/login']);
+  const tokens = inject(TokenStoreService);
+  const router = inject(Router);
+  const token = await tokens.read();
+  return token ? true : router.createUrlTree(['/login']);
 };

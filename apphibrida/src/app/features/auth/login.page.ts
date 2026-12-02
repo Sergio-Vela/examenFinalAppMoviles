@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
@@ -42,28 +42,28 @@ export class LoginPage {
     }),
     password: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
   });
-  loading = false;
-  errorMessage = '';
+  loading = signal(false);
+  errorMessage = signal('');
 
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
   submit(): void {
-    this.errorMessage = '';
+    this.errorMessage.set('');
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
 
-    this.loading = true;
+    this.loading.set(true);
     this.auth.login(this.form.getRawValue()).subscribe({
       next: () => {
-        this.loading = false;
+        this.loading.set(false);
         void this.router.navigateByUrl('/app/home', { replaceUrl: true });
       },
       error: (error: unknown) => {
-        this.loading = false;
-        this.errorMessage = apiErrorMessage(error, 'No se pudo iniciar sesión. Inténtalo nuevamente.');
+        this.loading.set(false);
+        this.errorMessage.set(apiErrorMessage(error, 'No se pudo iniciar sesión. Inténtalo nuevamente.'));
       },
     });
   }

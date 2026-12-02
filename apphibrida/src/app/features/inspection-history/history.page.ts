@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   AlertController,
@@ -37,9 +37,9 @@ import { apiErrorMessage } from '../../core/utils/api-error';
 export class HistoryPage {
   inspections: Inspection[] = [];
   filter: InspectionStatus | '' = '';
-  loading = true;
-  deletingId: number | null = null;
-  errorMessage = '';
+  loading = signal(true);
+  deletingId = signal<number | null>(null);
+  errorMessage = signal('');
 
   private readonly api = inject(ApiService);
   private readonly alertController = inject(AlertController);
@@ -71,30 +71,30 @@ export class HistoryPage {
   }
 
   private load(): void {
-    this.loading = true;
-    this.errorMessage = '';
+    this.loading.set(true);
+    this.errorMessage.set('');
     this.api.getInspections(this.filter).subscribe({
       next: (inspections) => {
         this.inspections = inspections;
-        this.loading = false;
+        this.loading.set(false);
       },
       error: (error: unknown) => {
-        this.errorMessage = apiErrorMessage(error, 'No se pudo cargar el historial.');
-        this.loading = false;
+        this.errorMessage.set(apiErrorMessage(error, 'No se pudo cargar el historial.'));
+        this.loading.set(false);
       },
     });
   }
 
   private delete(inspection: Inspection): void {
-    this.deletingId = inspection.id;
+    this.deletingId.set(inspection.id);
     this.api.deleteInspection(inspection.id).subscribe({
       next: (response) => {
         this.inspections = this.inspections.filter((item) => item.id !== inspection.id);
-        this.deletingId = null;
+        this.deletingId.set(null);
         void this.feedback.show(response.mensaje);
       },
       error: (error: unknown) => {
-        this.deletingId = null;
+        this.deletingId.set(null);
         void this.feedback.show(apiErrorMessage(error, 'No se pudo eliminar la inspección.'), 'danger');
       },
     });

@@ -9,10 +9,10 @@
       <div class="project-badge">3330</div>
     </div>
 
-    @if (loading) {
+    @if (loading()) {
     <div class="loading-state"><ion-spinner name="crescent"></ion-spinner><span>Cargando resumen...</span></div>
-    } @else if (errorMessage) {
-    <div class="error-box" role="alert">{{ errorMessage }}</div>
+    } @else if (errorMessage()) {
+    <div class="error-box" role="alert">{{ errorMessage() }}</div>
     } @else {
     <ion-card class="summary-card">
       <ion-card-content>

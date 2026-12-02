@@ -1,5 +1,5 @@
 import type { OnChanges, OnDestroy, SimpleChanges } from '@angular/core';
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, signal } from '@angular/core';
 import { IonButton, IonContent, IonIcon, IonModal, IonSpinner } from '@ionic/angular';
 import { Subscription } from 'rxjs';
 
@@ -22,8 +22,8 @@ interface GalleryImage {
 export class PhotoGalleryComponent implements OnChanges, OnDestroy {
   @Input() photos: InspectionPhoto[] = [];
 
-  images: GalleryImage[] = [];
-  selectedUrl: string | null = null;
+  images = signal<GalleryImage[]>([]);
+  selectedUrl = signal<string | null>(null);
 
   private readonly api = inject(ApiService);
   private requests = new Subscription();
@@ -33,21 +33,25 @@ export class PhotoGalleryComponent implements OnChanges, OnDestroy {
     this.requests.unsubscribe();
     this.requests = new Subscription();
     this.revokeObjectUrls();
-    this.selectedUrl = null;
-    this.images = this.photos.map((photo) => ({ photo, objectUrl: null, failed: false }));
+    this.selectedUrl.set(null);
+    this.images.set(this.photos.map((photo) => ({ photo, objectUrl: null, failed: false })));
 
-    this.images.forEach((image, index) => {
+    this.images().forEach((image, index) => {
       this.requests.add(
         this.api.downloadPhoto(image.photo.url).subscribe({
           next: (blob) => {
             const objectUrl = URL.createObjectURL(blob);
             this.objectUrls.add(objectUrl);
-            this.images[index] = { ...image, objectUrl, failed: false };
-            this.images = [...this.images];
+            this.images.update((images) =>
+              images.map((current, currentIndex) =>
+                currentIndex === index ? { ...image, objectUrl, failed: false } : current,
+              ),
+            );
           },
           error: () => {
-            this.images[index] = { ...image, failed: true };
-            this.images = [...this.images];
+            this.images.update((images) =>
+              images.map((current, currentIndex) => (currentIndex === index ? { ...image, failed: true } : current)),
+            );
           },
         }),
       );
@@ -61,17 +65,17 @@ export class PhotoGalleryComponent implements OnChanges, OnDestroy {
   release(): void {
     this.requests.unsubscribe();
     this.requests = new Subscription();
-    this.images = [];
-    this.selectedUrl = null;
+    this.images.set([]);
+    this.selectedUrl.set(null);
     this.revokeObjectUrls();
   }
 
   open(objectUrl: string): void {
-    this.selectedUrl = objectUrl;
+    this.selectedUrl.set(objectUrl);
   }
 
   close(): void {
-    this.selectedUrl = null;
+    this.selectedUrl.set(null);
   }
 
   private revokeObjectUrls(): void {

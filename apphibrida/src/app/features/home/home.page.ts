@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonButton, IonCard, IonCardContent, IonContent, IonIcon, IonSpinner } from '@ionic/angular';
 import { forkJoin } from 'rxjs';
@@ -17,14 +17,14 @@ import { apiErrorMessage } from '../../core/utils/api-error';
 export class HomePage {
   profile: UserProfile | null = null;
   inspections: Inspection[] = [];
-  loading = true;
-  errorMessage = '';
+  loading = signal(true);
+  errorMessage = signal('');
 
   private readonly api = inject(ApiService);
 
   ionViewWillEnter(): void {
-    this.loading = true;
-    this.errorMessage = '';
+    this.loading.set(true);
+    this.errorMessage.set('');
     forkJoin({
       profile: this.api.getProfile(),
       inspections: this.api.getInspections(),
@@ -32,11 +32,11 @@ export class HomePage {
       next: ({ profile, inspections }) => {
         this.profile = profile;
         this.inspections = inspections;
-        this.loading = false;
+        this.loading.set(false);
       },
       error: (error: unknown) => {
-        this.errorMessage = apiErrorMessage(error, 'No se pudo cargar el resumen.');
-        this.loading = false;
+        this.errorMessage.set(apiErrorMessage(error, 'No se pudo cargar el resumen.'));
+        this.loading.set(false);
       },
     });
   }

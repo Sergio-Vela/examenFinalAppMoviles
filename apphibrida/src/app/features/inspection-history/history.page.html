@@ -23,10 +23,10 @@
       </ion-select>
     </div>
 
-    @if (loading) {
+    @if (loading()) {
     <div class="loading-state"><ion-spinner name="crescent"></ion-spinner><span>Cargando inspecciones...</span></div>
-    } @else if (errorMessage) {
-    <div class="error-box" role="alert">{{ errorMessage }}</div>
+    } @else if (errorMessage()) {
+    <div class="error-box" role="alert">{{ errorMessage() }}</div>
     } @else if (inspections.length === 0) {
     <div class="empty-state">
       <strong>No hay inspecciones para mostrar</strong>
@@ -63,10 +63,10 @@
               fill="clear"
               color="danger"
               size="small"
-              [disabled]="deletingId === inspection.id"
+              [disabled]="deletingId() === inspection.id"
               (click)="confirmDelete(inspection)"
             >
-              @if (deletingId === inspection.id) {
+              @if (deletingId() === inspection.id) {
               <ion-spinner name="crescent"></ion-spinner>
               } @else { Eliminar }
             </ion-button>

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { IonButton, IonContent, IonInput, IonItem, IonLabel, IonNote, IonSpinner } from '@ionic/angular';
 
@@ -35,16 +35,16 @@ export class ProfilePage {
     }),
   });
   profile: UserProfile | null = null;
-  loading = true;
-  saving = false;
-  errorMessage = '';
+  loading = signal(true);
+  saving = signal(false);
+  errorMessage = signal('');
 
   private readonly api = inject(ApiService);
   private readonly feedback = inject(FeedbackService);
 
   ionViewWillEnter(): void {
-    this.loading = true;
-    this.errorMessage = '';
+    this.loading.set(true);
+    this.errorMessage.set('');
     this.api.getProfile().subscribe({
       next: (profile) => {
         this.profile = profile;
@@ -54,32 +54,32 @@ export class ProfilePage {
           cargo: profile.cargo,
           zona_asignada: profile.zona_asignada,
         });
-        this.loading = false;
+        this.loading.set(false);
       },
       error: (error: unknown) => {
-        this.errorMessage = apiErrorMessage(error, 'No se pudo cargar tu perfil.');
-        this.loading = false;
+        this.errorMessage.set(apiErrorMessage(error, 'No se pudo cargar tu perfil.'));
+        this.loading.set(false);
       },
     });
   }
 
   save(): void {
-    this.errorMessage = '';
+    this.errorMessage.set('');
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
 
-    this.saving = true;
+    this.saving.set(true);
     this.api.updateProfile(this.form.getRawValue()).subscribe({
       next: (profile) => {
         this.profile = profile;
-        this.saving = false;
+        this.saving.set(false);
         void this.feedback.show('Tu perfil se actualizó correctamente.');
       },
       error: (error: unknown) => {
-        this.errorMessage = apiErrorMessage(error, 'No se pudo actualizar tu perfil.');
-        this.saving = false;
+        this.errorMessage.set(apiErrorMessage(error, 'No se pudo actualizar tu perfil.'));
+        this.saving.set(false);
       },
     });
   }
